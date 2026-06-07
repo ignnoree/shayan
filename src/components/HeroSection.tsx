@@ -1,92 +1,134 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Check } from "lucide-react";
+import { useTypewriter } from "../hooks/useTypewriter";
+
+const SERVICE_OPTIONS = ["Recruiting", "Onboarding", "Compliance", "Training"];
 
 export default function HeroSection() {
+  const [services, setServices] = useState<string[]>([]);
+  const { displayed, done } = useTypewriter("we'd love to\nhear from you!", 38, 600);
+
+  const toggleService = (service: string) => {
+    setServices((current) =>
+      current.includes(service)
+        ? current.filter((item) => item !== service)
+        : [...current, service],
+    );
+  };
+
   return (
-    <section className="relative min-h-screen w-full bg-[#FF0000] flex flex-col z-10">
-      <div className="flex-1 flex flex-col items-center w-full pt-[100px] md:pt-[400px]">
-        <div className="flex flex-col items-center w-full px-8 text-center z-20 relative max-w-[900px] h-auto md:h-[620px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mb-12"
-          >
-            <svg
-              width="80"
-              height="80"
-              viewBox="0 0 120 120"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-label="Shayan Pourali logo"
-            >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M60 120C26.8629 120 0 93.1371 0 60V0C22.5654 0 42.2213 12.4569 52.4662 30.8691C38.4788 34.2089 28.0787 46.7902 28.0787 61.8006V63.1443C28.0787 79.9648 41.7146 93.6006 58.5353 93.6006H59.8789L59.8785 61.8006C59.8785 79.3633 74.1159 93.6006 91.6787 93.6006L91.6787 61.8006C91.6787 44.2783 77.5071 30.0661 60 30.0008L60 0H62.5352C94.2722 0 120 25.7279 120 57.4648V60C120 93.1371 93.1371 120 60 120Z"
-                fill="white"
-              />
-            </svg>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-            className="text-white text-[16px] h-[100px] w-full max-w-[400px] leading-[1.6] mb-[40px] uppercase tracking-wider mx-auto"
-          >
-            We built this practice with a single purpose — to eliminate
-            administrative chaos and restore balance between organizations and
-            the people who power them
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
-            className="font-marck text-white text-[120px] leading-none mb-[32px]"
-          >
-            S.P.
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
-            className="text-white leading-[1.6] mb-[100px] md:mb-24 w-full flex flex-col items-center font-light"
-          >
-            <p className="mb-[24px] text-[16px] w-[400px] max-w-full text-center">
-              I Was Exhausted By HR Systems That Treated People Like Line Items.
-              After Eight Years In Talent Operations — From A 12-Person Startup
-              In Tehran To Meridian Health Group — I Learned That Culture Cannot
-              Be Managed From A Spreadsheet.
-            </p>
-            <p className="text-[16px] w-[400px] max-w-full text-center">
-              Your Team Deserves More Than Policy Manuals And Ping-Pong Tables.
-              Let Me Handle Recruiting, Onboarding, And Compliance — So You Can
-              Focus On Building Something Worth Staying For.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="relative w-full shrink-0">
-        <div className="absolute top-0 left-0 w-full h-[100px] bg-gradient-to-b from-[#FF0000] to-transparent z-10 pointer-events-none" />
-        <motion.video
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.6 }}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-auto block object-contain"
+    <div className="relative z-10 flex flex-col order-first lg:order-none w-full bg-white lg:bg-transparent pb-8 lg:pb-0 lg:min-h-screen">
+      <main
+        id="spade-hero"
+        className="w-full max-w-7xl mx-auto px-6 py-12 flex-1 flex flex-col justify-center"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
         >
-          <source
-            src="https://res.cloudinary.com/daklr2whx/video/upload/v1778602552/track-video_2_s9lp53.mp4"
-            type="video/mp4"
-          />
-        </motion.video>
-      </div>
-    </section>
+          <h1 className="text-5xl md:text-6xl lg:text-[76px] font-normal tracking-tight text-black leading-[1.08] mb-8 select-none w-full whitespace-pre-wrap">
+            {displayed}
+            {!done && (
+              <span className="inline-block w-[2px] h-[1.1em] bg-black align-middle ml-[2px] animate-blink" />
+            )}
+          </h1>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <p className="text-lg md:text-xl text-[#5A635A] leading-relaxed font-normal mb-14 max-w-2xl">
+            Whether you have questions about hiring, culture, or workforce
+            strategy,
+            <br />
+            drop us a message and we&apos;ll get back to you as soon as possible.
+          </p>
+        </motion.div>
+
+        <div>
+          <h2 className="text-2xl font-medium tracking-tight mb-2 text-black">
+            What sort of service?
+          </h2>
+          <p className="opacity-85 text-[#738273] mb-8">
+            Select all that apply
+          </p>
+
+          <div className="flex flex-wrap gap-3 mb-6">
+            {SERVICE_OPTIONS.map((service) => {
+              const isActive = services.includes(service);
+
+              return (
+                <motion.button
+                  key={service}
+                  type="button"
+                  onClick={() => toggleService(service)}
+                  whileTap={{ scale: 0.98 }}
+                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-[#1C2E1E] text-white shadow-md shadow-emerald-950/5 transform"
+                      : "bg-white text-[#1C2E1E] border border-[#F1F3F1] hover:bg-[#F1F3F1]/55"
+                  }`}
+                >
+                  {service}
+                  {isActive && (
+                    <motion.span
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 20,
+                      }}
+                    >
+                      <Check className="w-4 h-4" />
+                    </motion.span>
+                  )}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            {services.length === 0 ? (
+              <motion.p
+                key="placeholder"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.5 }}
+                exit={{ opacity: 0 }}
+                className="italic text-xs text-[#738273]"
+              >
+                Please click to select services above.
+              </motion.p>
+            ) : (
+              <motion.div
+                key="banner"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                className="overflow-hidden"
+              >
+                <div className="bg-[#FAFBF9] border border-[#EAECE9] rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <p className="text-sm text-[#1C2E1E]">
+                    Ready to inquire about:{" "}
+                    <span className="font-medium">{services.join(", ")}</span>
+                  </p>
+                  <button
+                    type="button"
+                    className="text-[#4D6D47] uppercase text-xs font-semibold tracking-wide hover:opacity-70 transition-opacity"
+                  >
+                    Let&apos;s Go &rarr;
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </main>
+    </div>
   );
 }
